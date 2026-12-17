@@ -2014,9 +2014,9 @@ impl App {
             }
             WM_APP_SHOW => {
                 self.set_paused(false);
-                if wparam.0 == 1 {
-                    self.open_settings();
-                }
+                // Any second launch (including Store/AppsFolder without --settings)
+                // should bring Settings up instead of appearing to do nothing (#223).
+                self.open_settings();
                 Some(LRESULT(0))
             }
             WM_APP_ANIM_DONE => {
