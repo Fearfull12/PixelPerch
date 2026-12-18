@@ -2014,8 +2014,7 @@ impl App {
             }
             WM_APP_SHOW => {
                 self.set_paused(false);
-                // Any second launch (including Store/AppsFolder without --settings)
-                // should bring Settings up instead of appearing to do nothing (#223).
+                // Only an explicit Settings request or a manual relaunch sends this.
                 self.open_settings();
                 Some(LRESULT(0))
             }
